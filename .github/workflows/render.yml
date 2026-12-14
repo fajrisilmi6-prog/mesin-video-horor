@@ -60,6 +60,7 @@ jobs:
           npm ci
           python -m pip install --upgrade pip
           pip install edge-tts
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Sintesis audio + siapkan timeline
         run: |

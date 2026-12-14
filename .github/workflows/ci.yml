@@ -20,6 +20,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Pasang ffmpeg (ffprobe) — runner ubuntu terbaru tidak menyertakannya
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Validasi semua cerita + generate timeline
         run: |
           for f in stories/*.json; do
