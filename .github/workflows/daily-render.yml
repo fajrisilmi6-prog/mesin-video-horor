@@ -1,0 +1,85 @@
+name: Render Video Horor Harian
+
+on:
+  schedule:
+    # Tiap hari 17:00 UTC = 00:00 WIB (Asia/Jakarta)
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'ID cerita (kosongkan = rotasi otomatis dari stories/)'
+        required: false
+        default: ''
+      force_synth:
+        description: 'Regenerate semua audio dengan edge-tts'
+        type: boolean
+        default: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # Seed unik tiap run → layout pemakaman & debu selalu berbeda
+      REMOTION_SEED: ${{ github.run_number }}
+      FORCE_SYNTH: ${{ (github.event_name == 'schedule' || inputs.force_synth == true) && '1' || '0' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Python (untuk edge-tts)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install --upgrade pip
+          pip install edge-tts
+
+      - name: Pilih cerita (rotasi harian)
+        id: pick
+        run: |
+          if [ -n "${{ inputs.story }}" ]; then
+            STORY="${{ inputs.story }}"
+          else
+            mapfile -t stories < <(ls stories/*.json | sed 's|stories/||; s|\.json$||')
+            n=${#stories[@]}
+            idx=$(( (github.run_number - 1) % n ))
+            STORY="${stories[$idx]}"
+          fi
+          test -f "stories/$STORY.json" || { echo "Cerita tidak ditemukan: $STORY"; exit 1; }
+          echo "story=$STORY" >> "$GITHUB_OUTPUT"
+          echo "🎬 Cerita hari ini: $STORY"
+
+      - name: Sintesis audio (edge-tts) + siapkan timeline
+        env:
+          STORY_ID: ${{ steps.pick.outputs.story }}
+        run: |
+          node scripts/synth.mjs
+          node scripts/prepare.mjs
+
+      - name: Render video (Three.js + Remotion)
+        env:
+          STORY_ID: ${{ steps.pick.outputs.story }}
+        run: >
+          npx remotion render src/index.ts Horror
+          "out/${STORY_ID}.mp4"
+          --codec=h264
+          --concurrency=4
+          --gl=swangle
+
+      - name: Upload hasil sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: horor-${{ steps.pick.outputs.story }}-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 30

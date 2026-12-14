@@ -1,0 +1,53 @@
+{
+  "id": "leak",
+  "title": "LEAK",
+  "subtitle": "PENYIHIR YANG MELAYANG DI ATAS DESA",
+  "watermark": "FOLKOR HOROR INDONESIA",
+  "endingText": "LEAK SELALU MELIHAT LEBIH DULU",
+  "theme": {
+    "entity": "specter",
+    "entityColor": "#dcd6c8",
+    "faceColor": "#e4dfd2",
+    "eyeColor": "#101010",
+    "hairColor": "#0a0a0c",
+    "fog": "#050608",
+    "ambient": "#4e5570",
+    "ground": "#0d0f11",
+    "moon": "#efe9d6",
+    "redVariant": false
+  },
+  "shots": ["wide", "approach", "track", "closeup", "reveal", "chase"],
+  "voice": {"id": "id-ID-ArdiNeural", "pitch": "+0Hz", "rate": "-10%"},
+  "segments": [
+    {
+      "audio": "s1.mp3",
+      "caption": null,
+      "narration": "Di Bali, ada yang tumbuh di kebun belakang... bukan tanaman. Leak... penyihir yang tubuhnya bisa terbang tanpa kepala."
+    },
+    {
+      "audio": "s2.mp3",
+      "caption": "PENYIHIR YANG TUBUHNYA MELAYANG TANPA KEPALA",
+      "narration": "Leak adalah ilmu hitam yang melanggar batas. Konon, ia mencuri organ dalam manusia... dan di malam bulan purnama, tubuhnya melayang di atas desa."
+    },
+    {
+      "audio": "s3.mp3",
+      "caption": "IA TIDAK MENGETUK... IA MASUK LEWAT CELAH",
+      "narration": "Jika kamu melihat cahaya aneh di atas pohon, atau bau bangkai yang tiba-tiba... tutup pintumu. Leak tidak mengetuk... ia masuk lewat celah."
+    },
+    {
+      "audio": "s4.mp3",
+      "caption": "YANG MENAKUTI LEAK... ADALAH YANG BERANI MELAWAN",
+      "narration": "Para pemegang tatanan desa berjaga sepanjang malam. Karena satu-satunya yang menakuti Leak... adalah yang berani melawannya dengan ilmu yang sama."
+    },
+    {
+      "audio": "s5.mp3",
+      "caption": "ILMU YANG MENUKAR SEGALANYA",
+      "narration": "Bukan semua orang bisa menjadi Leak. Harus belajar, harus pantang, harus menukar sesuatu yang mahal. Dan yang sudah terlanjur... tidak pernah kembali seperti semula."
+    },
+    {
+      "audio": "s6.mp3",
+      "caption": "SELALU MELIHAT... LEBIH DULU",
+      "narration": "Jadi, kalau kamu berada di desa saat bulan purnama... jangan keluar rumah. Dan jika kamu mendengar langkah di atas genteng... jangan menengadah. Karena Leak... selalu melihat lebih dulu."
+    }
+  ]
+}

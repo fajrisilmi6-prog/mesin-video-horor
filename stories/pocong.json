@@ -1,0 +1,53 @@
+{
+  "id": "pocong",
+  "title": "POCONG",
+  "subtitle": "KISAH ARWAH DALAM KAIN KAFAN",
+  "watermark": "FOLKOR HOROR INDONESIA",
+  "endingText": "JANGAN PERNAH BERBALIK",
+  "theme": {
+    "entity": "shroud",
+    "entityColor": "#d5d2c8",
+    "faceColor": "#e9e5da",
+    "eyeColor": "#050505",
+    "hairColor": "#0b0b0d",
+    "fog": "#04060a",
+    "ambient": "#4d5f8a",
+    "ground": "#0e1114",
+    "moon": "#e8edf8",
+    "redVariant": true
+  },
+  "shots": ["wide", "approach", "track", "closeup", "reveal", "chase"],
+  "voice": {"id": "id-ID-ArdiNeural", "pitch": "+0Hz", "rate": "-10%"},
+  "segments": [
+    {
+      "audio": "s1.mp3",
+      "caption": null,
+      "narration": "Malam baru saja turun di pemakaman tua yang sunyi. Kabut menyelimuti batu nisan yang rapuh. Di antara salib-salib yang miring, sesuatu mulai bergerak... dan bisikan itu terdengar. Pocong... pocong..."
+    },
+    {
+      "audio": "s2.mp3",
+      "caption": "ARWAH YANG TERPERANGKAP DALAM KAIN KAFAN",
+      "narration": "Pocong adalah arwah penasaran dari jenazah yang dibungkus kain kafan putih. Tubuhnya diikat erat di atas kepala, dan di bawah kaki. Simpul itu tidak pernah dilepas... sehingga jiwanya terperangkap. Tidak bisa pergi... tidak bisa kembali."
+    },
+    {
+      "audio": "s3.mp3",
+      "caption": "EMPAT PULUH HARI... LALU KUBUR ITU BERGERAK",
+      "narration": "Menurut mitos, arwah seseorang tetap berada di bumi selama empat puluh hari. Jika ikatan kafan tidak dilepas setelahnya, jenazah konon bangkit dari kubur... melompat di kegelapan, meminta ikatannya dibuka. Dan begitu kafan terlepas... jiwanya pergi untuk selamanya."
+    },
+    {
+      "audio": "s4.mp3",
+      "caption": "IA TIDAK BERJALAN — IA MELOMPAT",
+      "narration": "Pocong tidak berjalan. Ia melompat... melompat seperti bayangan yang menolak mati. Wajahnya pucat, matanya seperti rongga hitam yang menembus kegelapan. Dan jika kamu mendengar desisan panjang di belakangmu... jangan pernah berbalik."
+    },
+    {
+      "audio": "s5.mp3",
+      "caption": "POCONG PLASTIK · POCONG ANDONG · POCONG MERAH",
+      "narration": "Dari Jakarta hingga Jawa Timur, ceritanya berbeda-beda. Ada pocong plastik yang menghantui rumah sakit... pocong andong yang menaiki delman di malam hari... dan pocong merah, yang paling ganas di antara semuanya. Konon, ia lahir dari dendam yang tidak pernah selesai."
+    },
+    {
+      "audio": "s6.mp3",
+      "caption": "DIA SEMAKIN DEKAT...",
+      "narration": "Jadi... jika suatu malam kamu mendengar namamu dipanggil dari kegelapan... jangan menjawab. Karena yang memanggil mungkin bukan manusia. Dan mungkin... pocong sedang melompat... menuju arahmu."
+    }
+  ]
+}

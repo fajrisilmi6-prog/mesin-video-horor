@@ -1,0 +1,53 @@
+{
+  "id": "kuntilanak",
+  "title": "KUNTILANAK",
+  "subtitle": "TAWA YANG MENGIKUTI",
+  "watermark": "FOLKOR HOROR INDONESIA",
+  "endingText": "JANGAN PERNAH TERTAWA BALIK",
+  "theme": {
+    "entity": "specter",
+    "entityColor": "#e8e6e1",
+    "faceColor": "#efece4",
+    "eyeColor": "#0a0a0a",
+    "hairColor": "#0b0b0d",
+    "fog": "#05070a",
+    "ambient": "#4a5570",
+    "ground": "#0d1013",
+    "moon": "#e8edf8",
+    "redVariant": false
+  },
+  "shots": ["wide", "approach", "track", "closeup", "reveal", "chase"],
+  "voice": {"id": "id-ID-ArdiNeural", "pitch": "+0Hz", "rate": "-10%"},
+  "segments": [
+    {
+      "audio": "s1.mp3",
+      "caption": null,
+      "narration": "Malam itu... dari kebun pisang di ujung kampung, terdengar tawa perempuan. Tawanya panjang, renyah, dan dingin... dan semakin dekat setiap kali kamu berhenti mendengarkan."
+    },
+    {
+      "audio": "s2.mp3",
+      "caption": "ARWAH YANG MATI SAAT MENUNGGU BAYINYA",
+      "narration": "Kuntilanak... arwah perempuan yang mati saat hamil. Wajahnya putih, rambutnya hitam panjang, dan gaunnya berkibar tanpa angin... ia melayang di antara pohon-pohon."
+    },
+    {
+      "audio": "s3.mp3",
+      "caption": "IA TERTAWA... UNTUK MEMANCINGMU MENOLEH",
+      "narration": "Konon, ia tertawa untuk memancing orang menoleh. Dan ketika kamu menoleh... langkahnya berhenti. Hanya desisan panjang... yang memberi tahu kamu, ia sudah di belakang."
+    },
+    {
+      "audio": "s4.mp3",
+      "caption": "JANGAN PERNAH TERTAWA BALIK",
+      "narration": "Jangan pernah tertawa balik. Jangan pernah memanggil namanya. Karena tawa itu... bukan undangan. Itu... peringatan."
+    },
+    {
+      "audio": "s5.mp3",
+      "caption": "DARI JAWA HINGGA NUSANTARA",
+      "narration": "Dari Jawa hingga Nusantara, ceritanya berbeda. Ada yang bilang ia mencari bayinya. Ada yang bilang ia dendam. Dan semua sepakat... jangan pernah menoleh saat mendengar tawa itu."
+    },
+    {
+      "audio": "s6.mp3",
+      "caption": "IA SUDAH MENUNGGU... SANGAT LAMA",
+      "narration": "Jadi... jika malam ini kamu mendengar tawa perempuan di luar jendela... tutup telingamu, dan jangan berbalik. Karena ia sudah menunggu... sangat lama."
+    }
+  ]
+}

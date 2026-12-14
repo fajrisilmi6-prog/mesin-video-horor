@@ -1,0 +1,81 @@
+name: Render Manual (Pilih Cerita)
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'ID cerita, atau "all" untuk semua cerita sekaligus'
+        required: true
+        default: 'pocong'
+      force_synth:
+        description: 'Regenerate semua audio dengan edge-tts'
+        type: boolean
+        default: true
+
+jobs:
+  daftar:
+    runs-on: ubuntu-latest
+    outputs:
+      stories: ${{ steps.list.outputs.stories }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          if [ "${{ inputs.story }}" = "all" ]; then
+            arr=$(ls stories/*.json | sed 's|stories/||; s|\.json$||' | jq -R . | jq -s -c .)
+          else
+            test -f "stories/${{ inputs.story }}.json" || { echo "Cerita tidak ditemukan: ${{ inputs.story }}"; exit 1; }
+            arr=$(printf '["%s"]' "${{ inputs.story }}")
+          fi
+          echo "stories=$arr" >> "$GITHUB_OUTPUT"
+          echo "Daftar: $arr"
+
+  render:
+    needs: daftar
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        story: ${{ fromJSON(needs.daftar.outputs.stories) }}
+    env:
+      STORY_ID: ${{ matrix.story }}
+      FORCE_SYNTH: ${{ inputs.force_synth == true && '1' || '0' }}
+      REMOTION_SEED: ${{ github.run_number }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install --upgrade pip
+          pip install edge-tts
+
+      - name: Sintesis audio + siapkan timeline
+        run: |
+          node scripts/synth.mjs
+          node scripts/prepare.mjs
+
+      - name: Render video
+        run: >
+          npx remotion render src/index.ts Horror
+          "out/${STORY_ID}.mp4"
+          --codec=h264
+          --concurrency=4
+          --gl=swangle
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horor-${{ matrix.story }}-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 30

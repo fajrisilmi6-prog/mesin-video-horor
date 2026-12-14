@@ -1,0 +1,53 @@
+{
+  "id": "genderuwo",
+  "title": "GENDERUWO",
+  "subtitle": "BAYANGAN RAKSASA DI BALIK BAMBU",
+  "watermark": "FOLKOR HOROR INDONESIA",
+  "endingText": "JANGAN BERISIK DI MALAM HARI",
+  "theme": {
+    "entity": "brute",
+    "entityColor": "#17110c",
+    "faceColor": "#241a12",
+    "eyeColor": "#ff7a1a",
+    "hairColor": "#0b0b0d",
+    "fog": "#06070a",
+    "ambient": "#544a66",
+    "ground": "#0d0f12",
+    "moon": "#f0ead8",
+    "redVariant": false
+  },
+  "shots": ["wide", "approach", "track", "closeup", "reveal", "chase"],
+  "voice": {"id": "id-ID-ArdiNeural", "pitch": "+0Hz", "rate": "-10%"},
+  "segments": [
+    {
+      "audio": "s1.mp3",
+      "caption": null,
+      "narration": "Di balik hutan bambu yang gelap, sesuatu yang besar bergerak. Tanah berguncang pelan... dan bau tanah basah memenuhi udara. Genderuwo... sudah bangun."
+    },
+    {
+      "audio": "s2.mp3",
+      "caption": "RAKSASA BERBULU HITAM... MATA BARA",
+      "narration": "Genderuwo... makhluk raksasa berbulu hitam, setinggi pohon kelapa. Matanya menyala seperti bara, dan suaranya menggelegar... meremukkan malam."
+    },
+    {
+      "audio": "s3.mp3",
+      "caption": "IA MENJAGA HUTAN... DAN MURKA PADA PENGUSIK",
+      "narration": "Mitosnya, ia menjaga hutan dan ladang. Tapi bagi yang berani masuk tanpa izin... ia akan murka. Dan kemurkaannya... meninggalkan jejak kaki sebesar ember."
+    },
+    {
+      "audio": "s4.mp3",
+      "caption": "BAU TANAH BASAH... JANGAN LAGI MELANGKAH",
+      "narration": "Bau anyir, angin tiba-tiba, lalu suara itu... gemuruh dari segala arah. Kalau kamu mencium bau tanah basah di malam hari... jangan melangkah lagi."
+    },
+    {
+      "audio": "s5.mp3",
+      "caption": "SATU NAMA, SERIBU WUJUD",
+      "narration": "Di Jawa, di Sumatra, di Sulawesi... namanya berbeda. Tapi semua cerita sepakat: makhluk itu besar, gelap, dan tidak suka diganggu."
+    },
+    {
+      "audio": "s6.mp3",
+      "caption": "IA BERDIRI DI SUNYI... MEMPERHATIKANMU",
+      "narration": "Dan jika malam ini hutan di belakang rumahmu tiba-tiba sunyi... mungkin bukan sunyi. Mungkin... ia sedang berdiri di sana... memperhatikanmu."
+    }
+  ]
+}
